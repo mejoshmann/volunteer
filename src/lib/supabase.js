@@ -130,36 +130,31 @@ export const opportunityService = {
 
   // Create new opportunity
   async createOpportunity(opportunityData) {
-    try {
-      const { data: { user } } = await supabase.auth.getUser()
-      
-      if (!user) {
-        throw new Error('You must be logged in to create opportunities');
-      }
-      
-      const { data, error } = await supabase
-        .from('opportunities')
-        .insert([{
-          ...opportunityData,
-          created_by: user.id
-        }])
-        .select()
-        .single()
-
-      if (error) {
-        throw error;
-      }
-      
-      return data
-    } catch (err) {
-      throw err;
+    const { data: { user } } = await supabase.auth.getUser()
+    
+    if (!user) {
+      throw new Error('You must be logged in to create opportunities');
     }
+    
+    const { data, error } = await supabase
+      .from('opportunities')
+      .insert([{
+        ...opportunityData
+      }])
+      .select()
+      .single()
+
+    if (error) {
+      throw error;
+    }
+    
+    return data
   },
 
   // Update opportunity
   async updateOpportunity(id, updates) {
     // Remove fields that shouldn't be updated
-    const { created_by, signups, ...updateData } = updates;
+    const { created_by: _, signups: __, ...updateData } = updates;
     
     const { data, error } = await supabase
       .from('opportunities')

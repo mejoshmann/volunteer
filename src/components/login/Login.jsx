@@ -46,7 +46,7 @@ const Login = ({ onLogin, onShowRegister, onShowForgotPassword }) => {
         }
       } else if (data.user) {
         // Optional: fetch volunteer profile if needed
-        const { data: volunteerProfile, error: profileError } = await supabase
+        const { data: volunteerProfile } = await supabase
           .from('volunteers')
           .select('*')
           .eq('user_id', data.user.id)
@@ -54,7 +54,7 @@ const Login = ({ onLogin, onShowRegister, onShowForgotPassword }) => {
 
         onLogin({ user: data.user, volunteer: volunteerProfile });
       }
-    } catch (err) {
+    } catch {
       setError('Login failed. Please try again.');
     } finally {
       setLoading(false);

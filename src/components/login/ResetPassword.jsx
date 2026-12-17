@@ -78,7 +78,7 @@ const ResetPassword = ({ onPasswordReset }) => {
           onPasswordReset();
         }, 2000);
       }
-    } catch (err) {
+    } catch {
       setError('Failed to reset password. Please try again.');
     } finally {
       setLoading(false);

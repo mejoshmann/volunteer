@@ -72,15 +72,6 @@ const Admin = () => {
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </div>
-        <div className="mt-4 text-center">
-          <button
-            onClick={() => setCurrentView('volunteer')}
-            className="text-blue-600 hover:text-blue-800"
-            disabled={loading}
-          >
-            Back to Volunteer Portal
-          </button>
-        </div>
       </div>
     </div>
   );

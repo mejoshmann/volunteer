@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { opportunityService, signupService } from "../../../lib/supabase";
+import { opportunityService } from "../../../lib/supabase";
 
 export const useOpportunities = () => {
   const [opportunities, setOpportunities] = useState([]);

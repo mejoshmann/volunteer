@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, memo } from 'react';
+import { useRef, useEffect, memo } from 'react';
 import { MessageSquare, Send, Users as UsersIcon, Trash2 } from 'lucide-react';
 
 const Chat = ({ 

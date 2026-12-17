@@ -5,7 +5,6 @@ import VolunteerManagement from "./VolunteerManagement";
 const AdminView = ({
   // Calendar props
   calendarDays,
-  currentDate,
   monthYearLabel,
   onPreviousMonth,
   onNextMonth,

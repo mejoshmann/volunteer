@@ -87,7 +87,7 @@ const Registration = ({ onRegister = () => {}, onShowLogin = () => {} }) => {
   }
 
   // Phone validation (basic)
-  const phoneRegex = /^[0-9\s\-\+\(\)]+$/;
+  const phoneRegex = /^[0-9\s\-+()]+$/;
   if (!phoneRegex.test(sanitizedData.mobile)) {
     setError('Please enter a valid phone number');
     setLoading(false);

@@ -5,7 +5,6 @@ const VolunteerManagement = ({
   opportunities,
   calendarSplit,
   highlightedOpportunity,
-  onOpportunityClick,
   onSendReminder,
   onSendMessage,
   onRemoveVolunteer,
@@ -30,7 +29,7 @@ const VolunteerManagement = ({
   const pastOpportunities = opportunities.filter(opp => opp.date < todayStr)
     .sort((a, b) => b.date.localeCompare(a.date));
 
-  const renderOpportunityCard = (opportunity, isPast = false, isToday = false) => {
+  const renderOpportunityCard = (opportunity, isPast = false) => {
     const signups = opportunity.signups || [];
     return (
       <div

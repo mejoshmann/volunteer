@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import logo from '../../assets/logo.png';
-import { supabase, volunteerService, opportunityService, signupService } from '../../lib/supabase';
+import { volunteerService, opportunityService, signupService } from '../../lib/supabase';
 import OpportunityForm from './OpportunityForm';
 import CalendarComponent from './Calendar';
 import AdminView from './AdminView';
@@ -8,9 +8,6 @@ import VolunteerView from './VolunteerView';
 import MessageModal from './modals/MessageModal';
 import EditInfoModal from './modals/EditInfoModal';
 import VolunteerDirectoryModal from './modals/VolunteerDirectoryModal';
-import useCalendar from './hooks/useCalendar';
-import useOpportunities from './hooks/useOpportunities';
-import useResizablePanel from './hooks/useResizablePanel';
 import {
   Calendar as CalendarIcon,
   Plus,
@@ -175,7 +172,7 @@ const Volunteer = ({ user, onLogout }) => {
     try {
       const opps = await opportunityService.getOpportunitiesWithSignups(startDate, endDate);
       setOpportunities(opps);
-    } catch (error) {
+    } catch {
       alert('Error loading opportunities. Please try again.');
     }
   };
@@ -254,7 +251,7 @@ const Volunteer = ({ user, onLogout }) => {
       // Load opportunities with date filtering (current month ± 2 months for performance)
       const opps = await opportunityService.getOpportunitiesWithSignups();
       setOpportunities(opps);
-    } catch (error) {
+    } catch {
       alert('Error loading data. Please try refreshing the page.');
     } finally {
       setLoading(false);
@@ -286,49 +283,6 @@ const Volunteer = ({ user, onLogout }) => {
     } catch (error) {
       console.error('Error fetching volunteers:', error);
       alert("Failed to fetch volunteers: " + (error.message || "Unknown error"));
-    } finally {
-      setLoadingVolunteers(false);
-    }
-  };
-
-  // Export volunteer task stats as CSV
-  const exportVolunteerStatsCSV = async () => {
-    try {
-      setLoadingVolunteers(true);
-      const stats = await volunteerService.getVolunteerTaskStats();
-      
-      // Create CSV content
-      const headers = ['First Name', 'Last Name', 'Email', 'Phone', 'Mountain', 'Children', 'Total Tasks', 'Current Year Tasks'];
-      const rows = stats.map(v => [
-        v.first_name,
-        v.last_name,
-        v.email,
-        v.mobile || 'N/A',
-        v.training_mountain,
-        v.children_names || 'N/A',
-        v.total_tasks,
-        v.current_year_tasks
-      ]);
-      
-      const csvContent = [
-        headers.join(','),
-        ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(','))
-      ].join('\n');
-      
-      // Download CSV
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      const url = URL.createObjectURL(blob);
-      link.setAttribute('href', url);
-      link.setAttribute('download', `volunteer-stats-${new Date().toISOString().split('T')[0]}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      
-      alert(`Exported ${stats.length} volunteers to CSV`);
-    } catch (error) {
-      console.error('Error exporting volunteer stats:', error);
-      alert('Failed to export volunteer stats: ' + (error.message || 'Unknown error'));
     } finally {
       setLoadingVolunteers(false);
     }
@@ -710,7 +664,7 @@ Freestyle Vancouver Volunteer Opportunity\r
         const opps = await opportunityService.getOpportunitiesWithSignups();
         setOpportunities(opps);
         alert('Opportunity deleted successfully!');
-      } catch (error) {
+      } catch {
         alert('Failed to delete opportunity. Please try again.');
       }
     }
@@ -735,7 +689,7 @@ Freestyle Vancouver Volunteer Opportunity\r
         setOpportunities(opps);
         setSelectedOpportunities([]);
         alert(`Successfully deleted ${selectedOpportunities.length} opportunit${selectedOpportunities.length === 1 ? 'y' : 'ies'}`);
-      } catch (error) {
+      } catch {
         alert('Failed to delete some opportunities. Please try again.');
       }
     }
@@ -824,7 +778,6 @@ Freestyle Vancouver Volunteer Opportunity\r
     const year = selectedDate.getFullYear();
     const month = selectedDate.getMonth();
     const firstDay = new Date(year, month, 1);
-    const lastDay = new Date(year, month + 1, 0);
     const startDate = new Date(firstDay);
     startDate.setDate(startDate.getDate() - firstDay.getDay());
 
@@ -1112,34 +1065,6 @@ Freestyle Vancouver Volunteer Opportunity\r
     const today = new Date();
     today.setHours(0, 0, 0, 0); // Reset to start of day for comparison
     
-    let upcomingOpportunities = opportunities
-      .filter((opp) => {
-        const oppDate = parseLocalDate(opp.date);
-        oppDate.setHours(0, 0, 0, 0);
-        return oppDate >= today;
-      })
-      .sort((a, b) => parseLocalDate(a.date) - parseLocalDate(b.date));
-    
-    // Apply day of week filter if not "all"
-    if (dayOfWeekFilter !== "all") {
-      upcomingOpportunities = upcomingOpportunities.filter((opp) => {
-        // Parse date in local timezone to avoid day shifting
-        const oppDate = parseLocalDate(opp.date);
-        const dayOfWeek = oppDate.getDay();
-        return dayOfWeek === parseInt(dayOfWeekFilter);
-      });
-    }
-    
-    // Apply mountain filter if not "all"
-    if (mountainFilter !== "all") {
-      upcomingOpportunities = upcomingOpportunities.filter((opp) => {
-        return opp.location === mountainFilter;
-      });
-    }
-    
-    // Limit to 5 after filtering
-    upcomingOpportunities = upcomingOpportunities.slice(0, 5);
-
     // Get opportunities the user is signed up for
     const mySignups = opportunities
       .filter((opp) => isSignedUp(opp))

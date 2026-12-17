@@ -78,7 +78,7 @@ function App() {
       if (user) {
         setCurrentView('volunteer');
       }
-    } catch (error) {
+    } catch {
       // If there's an auth error, clear the user and show login
       setUser(null);
       setCurrentView('login');
@@ -108,7 +108,7 @@ function App() {
           setUser(user);
           setCurrentView('volunteer');
         }
-      } catch (error) {
+      } catch {
         // Error checking user after registration
       }
     }, 2000); // Increased from 1500 to 2000ms
@@ -119,7 +119,7 @@ function App() {
       await supabase.auth.signOut();
       setUser(null);
       setCurrentView('landing');
-    } catch (error) {
+    } catch {
       // Even if there's an error, clear local state
       setUser(null);
       setCurrentView('landing');

@@ -115,7 +115,7 @@ const OpportunityForm = ({
       // Close form and reload after all created
       await handleOpportunityCreated();
       alert(`Successfully created ${created} recurring opportunities!`);
-    } catch (error) {
+    } catch {
       alert(`Failed to create all opportunities. Created some successfully, but encountered an error.`);
     }
   };
