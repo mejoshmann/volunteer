@@ -28,7 +28,7 @@ const Landing = ({ onShowLogin, onShowRegister }) => {
               All volunteers must be registered with SNOWREG before signing up for volunteer opportunities.
             </p>
             <a 
-              href="https://snowreg.com/#!/series/freestyle-vancouver-202526-1" 
+              href="https://upliftersnow.com/#!/series/freestyle-vancouver-ski-202627" 
               target="_blank" 
               rel="noopener noreferrer"
               className="inline-block text-orange-800 font-semibold no-underline text-sm sm:text-[13px] transition-colors hover:text-orange-900 hover:underline"
