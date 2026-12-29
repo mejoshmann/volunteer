@@ -33,7 +33,7 @@ const Landing = ({ onShowLogin, onShowRegister }) => {
               rel="noopener noreferrer"
               className="inline-block text-orange-800 font-semibold no-underline text-sm sm:text-[13px] transition-colors hover:text-orange-900 hover:underline"
             >
-              Register for 2025-26 Season →
+              Register for 2026-27 Season →
             </a>
           </div>
 
