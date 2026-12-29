@@ -25,7 +25,7 @@ const Landing = ({ onShowLogin, onShowRegister }) => {
           <div className="bg-orange-50 border-l-4 border-orange-500 rounded-lg p-4 mb-6 sm:mb-4">
             <h3 className="text-base sm:text-[15px] text-gray-900 mb-2 font-semibold">Important Notice</h3>
             <p className="text-sm sm:text-[13px] leading-snug text-gray-900 mb-2">
-              All volunteers must be registered with SNOWREG for the 2026-27 season before signing up for volunteer opportunities.
+              All volunteers must be registered with SNOWREG before signing up for volunteer opportunities.
             </p>
             <a 
               href="https://snowreg.com/#!/series/freestyle-vancouver-202526-1" 
